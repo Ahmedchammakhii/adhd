@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  background: #000;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  min-height: 100svh;
+  font-family: var(--font-articulat), Arial, sans-serif;
+}
+
+/* Safari can keep the tint of the initial full-screen loader after it
+   unmounts. Give the bottom toolbar a stable, dark edge to sample. */
+@media (pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  @supports (-webkit-touch-callout: none) {
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto 0 0;
+      height: 5px;
+      z-index: 99999;
+      background: #000;
+      pointer-events: none;
+    }
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #b0ff33;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000000;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  background: #b0ff33;
+  color: #080808;
+  font-family: var(--font-articulat), Arial, sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
